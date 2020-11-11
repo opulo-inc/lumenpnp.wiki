@@ -1,4 +1,3 @@
-# FAQ
 ### Should I build an Index?
 It depends! If you are looking for a functional PnP that you can use for assembling your PCBAs, then probably not. If you're looking to help find bugs and be part of the development process, then heck yeah! There is still a lot of work to do to get designs optimal, information organized, and limitations determined. 
 
