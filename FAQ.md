@@ -1,0 +1,9 @@
+# FAQ
+### Should I build an Index?
+It depends! If you are looking for a functional PnP that you can use for assembling your PCBAs, then probably not. If you're looking to help find bugs and be part of the development process, then heck yeah! There is still a lot of work to do to get designs optimal, information organized, and limitations determined. 
+
+### Ok, I'll only build parts that are finished. What part is most complete?
+All parts are likely to change. It's likely that any PCB you order or part you print will be out of date in a few months. It's also not guaranteed that any part of the project is completely functional. 
+
+### So, when is it "done"?
+If "done" means "no new updates," then hopefully never! Adding features and improving metrics can always be worked on. If "done" means "building this results in a working machine," then you should keep your eyes peeled for a 2.0 release. The 1.0 was to put everything online and have folks help out with the development process, but 2.0 will be a state where you could build it yourself and use it to make boards at home. If you're looking for a tool and not a project, I'd hang tight until that glorious 2.0 shines forth.
