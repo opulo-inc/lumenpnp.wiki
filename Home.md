@@ -1,7 +1,7 @@
 Welcome to the Index wiki!
 
 ### Directory
-
+[FAQ](https://github.com/sphawes/index/wiki/FAQ)
 
 ### Intro
 The Index Pick and Place is an open source pick and place machine.
