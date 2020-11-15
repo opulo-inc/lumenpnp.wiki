@@ -6,3 +6,6 @@ All parts are likely to change. It's likely that any PCB you order or part you p
 
 ### So, when is it "done"?
 If "done" means "no new updates," then hopefully never! Adding features and improving metrics can always be worked on. If "done" means "building this results in a working machine," then you should keep your eyes peeled for a 2.0 release. The 1.0 was to put everything online and have folks help out with the development process, but 2.0 will be a state where you could build it yourself and use it to make boards at home. If you're looking for a tool and not a project, I'd hang tight until that glorious 2.0 shines forth.
+
+### Can you update the repo?
+This repository is updated continuously. All work is pushed on a daily basis to the relevant feature branch. If you don't see updates in the repo, it's likely you're looking in master and the changes are in another branch.
