@@ -38,48 +38,13 @@ Each of these feeders needs to communicate with OpenPNP in some way.
 The computer running OpenPNP will be connected to the motherboard. The motherboard is running a configuration of Marlin that allows for Openpnp to send it commands for feeders, and the motherboard will send the appropriate bytes over an RS-485 bus where all the feeders are attached.
 
 ### Components
-Feeder floors will come default with a 6 pin IDC connector soldered on, the same as what’s soldered into the feeder port on the motherboard. Both the feeder floor and the feeder board will have an RJ45 connector so they can be connected together using cheap 6” ethernet patch cables.
+Slots will come default with a 6 pin IDC connector soldered on, the same as what’s soldered into the feeder port on the motherboard. Both the slot board and the feeder board will have an RJ45 connector so they can be connected together using cheap 6” ethernet patch cables. The slot PCB will be configurable with different IDs so that the feeder knows which slot it's in, and therefore which address to listen to.
 
 ## Closed-Loop Control
 Because DC motors were selected for actuating the tape, there needs to be some sort of feedback to confirm that the tape has in fact moved the correct amount. The way this will be performed is by using a reflective optical sensor. Small slots will be cut into the gear that spins to push the tape forward. The reflective sensor will be mounted beneath these slots, and will be able to determine how many slots have passed by, and therefore how much tape has been actuated.
 
 # Communication Protocol
-Below are the different messages that can be sent over RS-485 to the feeders. To avoid having to make Marlin pay attention to the RS-485 port while performing other operations, communication is only ever initiated by the motherboard. 
+To avoid making Marlin pay attention to the RS-485 port while performing other operations, communication is only ever initiated by the motherboard. The actual bytes sent back and forth between the feeder and controller are still changing.
 
-The first byte sent is the address of the target feeder, and the second byte is the command. Once the feeder has either accomplished the task commanded or encountered an error, it will respond with two bytes as well; the first being the address 0x00 (the motherboard), and the second being an indication of what happened, either a confirmation or an error code. Options for the second byte sent are listed below.
+A custom feeder type is being developed in OpenPnP for the Index. It will support communicating with feeders over RS-485 through Marlin, and will fit the addressing scheme used in the machine.
 
-## Motherboard to Feeder
-`0b0DXXXXXX = MOVE`
-
-Request to move.
-
-* D = Direction mask, where 1 = forwards
-* XXXXXX = Number of pips + 1 (ex. 000000 is one pip, 000010 is 3, MSB)
-* Example: 00010110 01000001 Would command feeder at address 22 to move forward two pips.
-
-`0b10000000 = STATE_REQUEST`
-
-Asking Feeder to report state.
-
-## Feeder to Motherboard
-If the Motherboard sent a MOVE command, the feeder could respond with either a MOVE, TDS_ERROR, or JAM_ERROR. If the motherboard sent STATE_REQUEST, the feeder could respond with either an OKAY, TDS_ERROR, or JAM_ERROR.
-
-`0b0DXXXXXX = MOVE`
-
-Confirmation of move. Repeats back the command it received if accomplished without error.
-
-* D = Direction mask, where 1 = forwards
-* XXXXXX = Number of pips + 1 (ex. 000 is one pip, 010 is 3, MSB)
-* Example: 00000000 01000001 Would tell the motherboard that the feeder at address 22 moved forward two pips.
-
-`0b10000001 = OKAY`
-
-Feeder reporting a TDS error.
-
-`0b10000010 = TDS_ERROR`
-
-Feeder reporting a TDS error.
-
-`0b10000011 = JAM_ERROR`
-
-Feeder reporting a jam error.
