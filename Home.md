@@ -1,9 +1,5 @@
 Welcome to the Index wiki!
 
-### Directory
-[FAQ](https://github.com/sphawes/index/wiki/FAQ)
-
-### Intro
 The Index Pick and Place is an open source pick and place machine.
 
 This project is under development. It is **not currently in a stable state**. Development is active and ongoing, but this is not yet a finished design. If you'd like to build one to help find bugs and design issues, please do!
