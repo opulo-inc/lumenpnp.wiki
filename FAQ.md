@@ -9,3 +9,6 @@ If "done" means "no new updates," then hopefully never! Adding features and impr
 
 ### Can you update the repo?
 This repository is updated continuously. All work is pushed on a daily basis to the relevant feature branch. If you don't see updates in the repo, it's likely you're looking in master and the changes are in another branch.
+
+### Why are you using Marlin? Isn't Smoothieware the official firmware supported by OpenPnP?
+Yes, Smoothieware is the officially supported firmware by OpenPnP, but getting it to talk to Marlin isn't very difficult. Marlin is also designed to be super flexible across multiple different hardware platforms, making it a great choice for people that want to design their own board, or modify the Index motherboard in some way.
