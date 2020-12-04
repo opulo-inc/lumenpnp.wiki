@@ -38,4 +38,11 @@ Below is a list of valid part type designators:
 * FDM - Fused Deposition Modeling. A part printed on an FDM machine.
 * PCB - Printed Circuit Board. Just references the actual board itself, not the components that populate it (which are considered OTS).
 
-
+# Things We've Tried
+The following is a list of design decisions we've chosen not to make. Please do not suggest we implement these as they've already been considered and deemed not worth doing (unless of course you have reasoning that makes our reasoning irrelevant!).
+## Feeders
+* Communication over I2C - I2C is not meant for communicating over long stretches in noisy environments. It also inherently requires an address which limits our ability to be flexible with communication. RS-485 is much better suited for communication in electrically noisy environments, does not require an address (but we can implement one in software), and uses the same number of wires.
+* Using a stepper motor for tape movement - we looked at sourcing for stepper motors that are small and thin enough to fit within the feeder's maximum allowable dimensions, and they were quite difficult to source reliably, aside from the infamous 28BYJ-48 stepper motor. We tested this motor's strength and it does not have nearly the power required to reliably move tape. The TT DC motor we chose is plenty strong, does not require any external gearing as it has its own gearbox, and is simple to drive.
+* Passively peeling the tape film - while other feeder designs have successfully implemented a passive peel mechanism, either in the style of a "[https://feederfinger.com/](feeder finger)," or some type of gearing mechanism, we favored adding a second motor for the reliability, and to prevent the hassle of printing a gearing solution to handle it.
+## Frame
+* Why not use ODrives? - cost, mainly. This machine's main goal is to place parts, and be accessible. This means using commonly available and inexpensive hardware. Standard NEMA stepper motors are very inexpensive, along with the cost of the drivers. If folks require the speed that an ODrive gantry system would provide, it's likely they'd be looking at an off-the-shelf solution like a Neoden as opposed to building an Index.
