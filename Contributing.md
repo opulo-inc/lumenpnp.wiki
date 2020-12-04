@@ -20,8 +20,9 @@ If you would like to contribute to the project, awesome! Here's some general gui
 * For parts such as connectors, jacks, and other large parts, use a hybrid footprint. This means using a footprint that allows for both a THT and an SMD part to occupy the same space.
 
 # Using Git
-The Index Github repo operates under a feature-branch methodology. This means that work for a feature or bugfix happens in a separate branch made specifically for that change, then merged into master once it's complete. Every 
+The Index Github repo operates under a feature-branch methodology. This means that work for an enhancement or bugfix happens in a separate branch made specifically for that change (or series of changes), then merged into master once it's complete. 
 
+### Versioning
 Any commit to master is a valid build (starting with version 2.0). Every valid build requires a new version number, using semantic versioning (for example, 2.14.9). Changes to the first digit are non-backwards compatible changes, changes to the second digit adds features, and changes to the third denotes bugfixes. All parts, PCBs, firmware builds, and config files within that commit are compatible. The build version number, along with all part numbers included in a build are listed in `version.json`. 
 
 Because of this, versioning for the Index and all of its parts is important for tracking which part versions are included in which build. Every component in the Index has a unique **part number**. All part numbers refer to a single component in the machine. A list of every part number in the project is in `parts.csv` in the root directory of this repo. Refer to this before adding a part number to ensure there are no repeats. Product-specific parts should live within the product's dedicated folder. Parts that can be shared (like hardware, connectors, etc) are stored in the `lib` folder. The format for part numbers are as follows:
@@ -37,6 +38,21 @@ Below is a list of valid part type designators:
 * OTS - Off The Shelf. Can be purchased directly from a vendor.
 * FDM - Fused Deposition Modeling. A part printed on an FDM machine.
 * PCB - Printed Circuit Board. Just references the actual board itself, not the components that populate it (which are considered OTS).
+
+### Issues and Tags
+All feature requests, bugs, and planned enhancements are logged as Issues in Github. There are multiple different tags that we use to keep track of them. There are four types of tags:
+
+**Product:**
+These indicate which product the issue is relevant to. Either `index` or `feeder`
+
+**Type:**
+These indicate if it's fixing an active problem, or an improvement. Either `bug` or `enhancement`
+
+**Discipline:**
+These indicate what skillset is required to complete the task. All relevant from the following should be chosen: `cad`, `code`, `pcb`, or `documentation`
+
+**Misc:**
+These indicate an extra bit of info that can be helpful to filter by. `marlin` and `openpnp` are included because sorting by these tags can help bundle changes into the same PR for less interference with an existing project. `help wanted` and `good first issue` are helpful for folks looking to help contribute. `requires validation` indicates a bit of prototype and testing work needs to be done before work on the issue can begin. `wontfix` is for issues we've decided not to pursue.
 
 # Things We've Tried
 The following is a list of design decisions we've chosen not to make. Please do not suggest we implement these as they've already been considered and deemed not worth doing (unless of course you have reasoning that makes our reasoning irrelevant!).
