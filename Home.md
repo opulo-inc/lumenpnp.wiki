@@ -14,12 +14,12 @@ The goal of this project is to create a machine that allows people to create pro
 The goal of the Index (and other machines in the works) is to help folks bridge the gap between prototyping and mass production. They should help with the production of a product at a moderate scale, with a cost that is reasonable for a business that does not have the resources to invest in expensive contracts or machines. Another example of a product that help bridge this gap is the CR-30 3D printer, which allows you to print parts continuously with minimal intervention, but still have the flexibility to change the design instantly.
 
 # Where do things stand?
--last updated 2020-12-03-
+-last updated 2020-12-21-
 
 ## Motherboard
 Right now, the motherboard design is very nearly finished. Any design changes will likely not be functional changes, but instead board layout and connector changes. The only thing that might functionally change are:
 * Adding header for E-Stop
-* Switching out the opamp and instrumentation amplifier circuit for an HX711 for the vacuum sensors
+* Switching out the opamp and instrumentation amplifier circuit for an HX711 for the vacuum sensors. This is very low on the list of priorities and might not happen.
 
 ## Frame
 The frame is undergoing an overhaul at the moment, which resides in the `freecad` branch. These updates:
