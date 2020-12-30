@@ -18,6 +18,7 @@ If you would like to contribute to the project, awesome! Here's some general gui
 * 2-layer boards are standard. 4-layer boards are used if it truly is required for routing, power delivery, RF, or other specific reasons. Spending a bit more time to route a board is worth the saved cost for all the folks ordering them.
 * All passives should be 0805, unless absolutely necessary. This is to aid in reliability of being picked and placed, but also so that folks can easily hand solder if they wish.
 * For parts such as connectors, jacks, and other large parts, use a hybrid footprint. This means using a footprint that allows for both a THT and an SMD part to occupy the same space.
+* While working on a new version of a PCB, immediately update the silkscreen to the next revision number, along with "-beta" appended. This signifies that any board ordered before the official release may have issues or differences with official documentation.
 
 # Using Git
 The Index Github repo operates under a feature-branch methodology. This means that work for an enhancement or bugfix happens in a separate branch made specifically for that change (or series of changes), then merged into master once it's complete. 
