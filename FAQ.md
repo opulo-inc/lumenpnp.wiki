@@ -15,6 +15,7 @@ Yes, Smoothieware is the officially supported firmware by OpenPnP, but 1) that c
 
 ### Why don't you identify feeder position by...?
 We had a lot of back and forth about how to tell the feeder what slot it's in. Voltage dividers, EEPROMs, custom single-wire protocols, adding a microcontroller to the slot, etc. This was easily the most discussed part of the project. After a lot of deliberation, we settled on using a 1Wire EEPROM. Here is the reasoning:
+
 Pros:
 * It's pretty cheap per part. Not as cheap as using resistors for a voltage divider, but manageable.
 * Only one pin is required on the spring finger connector.
