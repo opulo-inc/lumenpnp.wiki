@@ -1,27 +1,37 @@
-If you would like to contribute to the project, awesome! Here's some general guidelines for how to participate in development:
+If you would like to contribute to the project, awesome! Here's how to get started:
 
-# General
-* PRs should be self-contained nuggets of improvement. Each commit to master should stand alone as a viable Index build.
-* Please be as descriptive as possible about your PR and what it is you changed. If your PR represents an actual test you did on a build you're doing yourself, awesome! Please include any information about how the update performed on your build.
-* Ensure that your PR is adhering to the general system architecture that has already been established. For example, don't submit a PR that switches communication to the feeders to SPI. If you'd like to make a large change to the machine's architecture, feel free to [pop into the Discord Server](https://discordapp.com/invite/TCwy6De) and drop it into #index-dev!
-* The master branch contains the most reliable version of the design, not the most up to date. Features are developed in separate branches, then merged in once they're confirmed to be as good as or better than what's in master.
+# Getting Set Up
+Aside from cloning the repository, there's a few things to install. We've chosen software that works totally cross-platform, so you should be able to contribute regardless of your OS:
+* [KiCAD](https://kicad.org/download/)
+    * We use KiCAD for all of our PCB designs. Install the latest stable release, not the nightly build.
+* [FreeCAD](https://freecadweb.org/downloads.php)
+    * FreeCAD is our mechanical CAD package. It's scriptability and offline support make it ideal for managing with git and automating tasks. Make sure to install the latest stable release.
+* [Visual Studio Code](https://code.visualstudio.com/#alt-downloads)
+    * VS Code is an excellent IDE that we use for firmware development. Make sure to install the latest stable release.
+* [PlatformIO VS Code Plugin](https://platformio.org/install/ide?install=vscode)
+    * PlatformIO is a build system and debugger that installs on top of VS Code. This is what we use for compiling, debugging, and uploading firmware to the feeders and the motherboard.
 
-# Mechanical
-* CAD is done in FreeCAD. All parts are modeled separately in their own FCDStd file, and then put into a final assembly file.
-* Stick to Metric where possible
-* Use M3 and M5 hardware whenever possible.
-* Favor captive nuts as opposed to heat set inserts. They are easier to install, much cheaper, and much less likely to pull out.
-* All custom parts should heavily consider printability in FDM. Try to allow parts to fit within a 150mm X 150mm X 150mm build volume. Design your parts around printing support-free.
+Once you have the relevant software installed, it's time to clone the repo.
 
-# Electrical
-* All PCB design is done in KiCAD
-* 2-layer boards are standard. 4-layer boards are used if it truly is required for routing, power delivery, RF, or other specific reasons. Spending a bit more time to route a board is worth the saved cost for all the folks ordering them.
-* All passives should be 0805, unless absolutely necessary. This is to aid in reliability of being picked and placed, but also so that folks can easily hand solder if they wish.
-* For parts such as connectors, jacks, and other large parts, use a hybrid footprint. This means using a footprint that allows for both a THT and an SMD part to occupy the same space.
-* While working on a new version of a PCB, immediately update the silkscreen to the next revision number, along with "-beta" appended. This signifies that any board ordered before the official release may have issues or differences with official documentation.
+```git clone git@github.com:sphawes/index.git```
+
+
 
 # Using Git
-The Index Github repo operates under a feature-branch methodology. This means that work for an enhancement or bugfix happens in a separate branch made specifically for that change (or series of changes), then merged into master once it's complete. 
+The Index Github repo operates under a feature-branch methodology. This means that work for an enhancement or bug fix happens in a separate branch made specifically for that change (or series of changes), then merged into master once it's complete. After the merge, the resultant commit is tagged with a new release number.
+
+## Locking
+When working with text, git does an excellent job handling merging two separate versions of a file. However, we are using git to track CAD files where a merge process is much less simple. To solve this issue, we use Git LFS (Large File Storage).
+
+Git LFS is a tool for tracking and managing large binary files using git. We use it mainly for the `lock` feature it provides. Merging KiCAD and FreeCAD files is technically possible given that they're stored in plaintext, but completely infeasible. To prevent the need to merge them, we instead have one person lock the source file before starting editing and until after merging so no conflicts arise.
+
+The ability to lock files is unfortunately only available to accounts that have been given Collaborator credentials. Instead of locking files yourself, have a Collaborator lock them in your stead.
+
+**It's important to note that if you don't have the files locked before you start working, we might not be able to merge your work. Make sure to get any KiCAD or FreeCAD files locked before starting work.**
+
+## Making a Change
+
+## Full Workflow
 
 ### Versioning
 Any commit to master is a valid build (starting with version 2.0). Every valid build requires a new version number, using semantic versioning (for example, 2.14.9). Changes to the first digit are non-backwards compatible changes, changes to the second digit adds features, and changes to the third denotes bugfixes. All parts, PCBs, firmware builds, and config files within that commit are compatible. The build version number, along with all part numbers included in a build are listed in `version.json`. 
@@ -54,6 +64,25 @@ These indicate what skillset is required to complete the task. All relevant from
 
 **Misc:**
 These indicate an extra bit of info that can be helpful to filter by. `marlin` and `openpnp` are included because sorting by these tags can help bundle changes into the same PR for less interference with an existing project. `help wanted` and `good first issue` are helpful for folks looking to help contribute. `requires validation` indicates a bit of prototype and testing work needs to be done before work on the issue can begin. `wontfix` is for issues we've decided not to pursue.
+
+# General
+* PRs should be self-contained nuggets of improvement. Each commit to master should stand alone as a viable Index build.
+* Please be as descriptive as possible about your PR and what it is you changed. If your PR represents an actual test you did on a build you're doing yourself, awesome! Please include any information about how the update performed on your build.
+* Ensure that your PR is adhering to the general system architecture that has already been established. For example, don't submit a PR that switches communication to the feeders to SPI. If you'd like to make a large change to the machine's architecture, feel free to [pop into the Discord Server](https://discordapp.com/invite/TCwy6De) and drop it into #index-dev!
+* The master branch contains the most reliable version of the design, not the most up to date. Features are developed in separate branches, then merged in once they're confirmed to be as good as or better than what's in master.
+
+# Mechanical
+* CAD is done in FreeCAD. All parts are modeled separately in their own FCDStd file, and then put into a final assembly file.
+* Stick to Metric where possible
+* Use M3 and M5 hardware whenever possible.
+* Favor captive nuts as opposed to heat set inserts. They are easier to install, much cheaper, and much less likely to pull out.
+* All custom parts should heavily consider printability in FDM. Try to allow parts to fit within a 150mm X 150mm X 150mm build volume. Design your parts around printing support-free.
+
+# Electrical
+* All PCB design is done in KiCAD
+* 2-layer boards are standard. 4-layer boards are used if it truly is required for routing, power delivery, RF, or other specific reasons. Spending a bit more time to route a board is worth the saved cost for all the folks ordering them.
+* All passives should be 0805, unless absolutely necessary. This is to aid in reliability of being picked and placed, but also so that folks can easily hand solder if they wish.
+* For parts such as connectors, jacks, and other large parts, use a hybrid footprint. This means using a footprint that allows for both a THT and an SMD part to occupy the same space.
 
 # Things We've Tried
 The following is a list of design decisions we've chosen not to make. Please do not suggest we implement these as they've already been considered and deemed not worth doing (unless of course you have reasoning that makes our reasoning irrelevant!).
