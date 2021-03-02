@@ -10,8 +10,10 @@ Aside from cloning the repository, there's a few things to install. We've chosen
     * VS Code is an excellent IDE that we use for firmware development. Make sure to install the latest stable release.
 * [PlatformIO VS Code Plugin](https://platformio.org/install/ide?install=vscode)
     * PlatformIO is a build system and debugger that installs on top of VS Code. This is what we use for compiling, debugging, and uploading firmware to the feeders and the motherboard.
+* [Git LFS](https://git-lfs.github.com/)
+    * We use Git LFS to make sure we don't have merge conflicts with KiCAD and FreeCAD files. Install it with the link and run `git lfs install` to set it up with your account.
 * [Discord](https://discord.com/)
-    * We use Discord to discuss changes and coordinate work. You can join the server using [this link](https://discordapp.com/invite/TCwy6De).
+    * We use Discord to discuss changes and coordinate work. You can join the server using [this link].(https://discordapp.com/invite/TCwy6De).
 
 Once you have the relevant software installed, make a fork of the main Index repo. Then, clone the fork to your computer.
 
@@ -26,6 +28,8 @@ When working with text, git does an excellent job handling merging two separate 
 Git LFS is a tool for tracking and managing large binary files using git. We use it mainly for the `lock` feature it provides. Merging KiCAD and FreeCAD files is technically possible given that they're stored in plaintext, but completely infeasible. To prevent the need to merge them, we instead have one person lock the source file before starting editing and until after merging so no conflicts arise.
 
 The ability to lock files is unfortunately only available to accounts that have been given Collaborator credentials. Instead of locking files yourself, have a Collaborator lock them in your stead. If you haven't already, join the [Discord Server](https://discordapp.com/invite/TCwy6De) and ask about getting files locked in the #index-dev channel.
+
+Even though you won't be locking files yourself, you still need Git LFS installed to view the files. Instead of storing the binary directly in the repo, Git LFS just stores a hash of the file in the repo, and puts the binary in a separate server. If you don't have LFS installed, some files might not be able to open properly. If you have it installed, Git LFS will take care of everything behind the scenes and your normal git commands will work as expected.
 
 The only files that we lock using `git lfs` are `.FStd` files (for FreeCAD), plus `.sch` and `.kicad_pcb` files for KiCAD.
 
