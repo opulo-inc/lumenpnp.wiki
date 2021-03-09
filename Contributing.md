@@ -72,7 +72,7 @@ The following are standards that we adopt across the project. They help make the
 * Ensure that any components added to the BOM have at least two sources that ship globally with large stock (Digikey, Mouser, LCSC are good ones to check).
 
 ## Full Workflow
-1. Hop in the [Discord](https://discordapp.com/invite/TCwy6De) and chat about the changes you'd like to make.
+1. Hop in the [Discord](https://discordapp.com/invite/TCwy6De) and chat about the changes you'd like to make. Be sure to include the issue number that your change will address. (No issue yet? Make one, and mention it when discussing in Discord.)
 2. Have one of the Collaborators lock the files you need to edit in your stead.
 3. Ensure that [your fork is up to date with the main repo](https://www.youtube.com/watch?v=deEYHVpE1c8&ab_channel=FaradayAcademy).
 4. Checkout the branch you'll be making edits to.
