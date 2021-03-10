@@ -13,7 +13,7 @@ Aside from cloning the repository, there's a few things to install. We've chosen
 * [Git LFS](https://git-lfs.github.com/)
     * We use Git LFS to make sure we don't have merge conflicts with KiCAD and FreeCAD files. Install it with the link and run `git lfs install` to set it up with your account.
 * [Discord](https://discord.com/)
-    * We use Discord to discuss changes and coordinate work. You can join the server using [this link].(https://discordapp.com/invite/TCwy6De).
+    * We use Discord to discuss changes and coordinate work. You can join the server using [this link](https://discordapp.com/invite/TCwy6De).
 
 Once you have the relevant software installed, make a fork of the main Index repo. Then, clone the fork to your computer.
 
