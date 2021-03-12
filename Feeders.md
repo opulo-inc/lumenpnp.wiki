@@ -7,29 +7,27 @@ There are a number of standard dimensions utilized in pick and place (pnp) machi
 # Requirements
 The feeder must:
 * Be able to change slots in the machine/be replaceable
-* BOM Cost <0 where Order QTY = 1
+* BOM Cost <$50 where Order QTY = 1
 * Be able to reliably index accurately enough for 0603 passives
 * Interface with OpenPNP
 * Accommodate tape thickness up to 0.6mm
 * Accommodate tape widths [8mm,12mm,16mm,24mm]
 * Accommodate reels up to 360mm diameter and 30.4mm wide
 * Be <= 35mm wide
-* Indicate (and stop machine operations) when the reel is empty
 * Have manual indexing control (buttons on the feeder itself)
 * Closed-loop feedback on tape positioning
 * Be able to handle tape covering film
-* Detect end of tape
 
 # Design Direction
 ## Motors
-In a feeder with the requirements outlined above, only one motor is necessary. It is possible to move the tape and remove the film with just one.
+In a feeder with the requirements outlined above, we chose to use two motors for the indexing and tape peeling processes. Although there are designs that allow both functions to happen with just one motor, we're using two for reliability's sake, and reducing the complexity of printed parts.
 
 Brushless motors are typically fairly large, relatively expensive to other motor types, and require complex driving circuitry. Steppers are great for precise movement, but are hard to find in a slim profile at a low cost. Also, the precision is useless unless there’s a mechanism to detect skipped steps. DC motors are small and cheap, easy to drive, but generally low power and have no precise movement.
 
 Ultimately the decision was to use DC motors, as the issues with them can both be easily mitigated. The low power can be circumvented with a gearbox. Although this reduces speed, indexing tape speed is far from a bottleneck in this machine, and the tape will only be moving a few millimeters at a time. The precise movement can be achieved by adding an encoder to the feeder wheel that actually moves the tape forward.
 The TT style motor is a widely used motor/gearbox combination that is very inexpensive in bulk, fairly small, and high power for its size. In order to avoid expensive and finicky worm or bevel gear systems to allow the motor to lie flat in the feeder, the TT motor is available in a 90 degree configurations.
 
-Driving these is very easy using a simple H-bridge driver. The DRV8838 enables bi-directional control for a DC motor, which is perfect for this application.
+Driving these is very easy using a simple H-bridge driver. The DRV8833 enables bi-directional control for two DC motors, which is perfect for this application.
 
 ## Connectivity
 Each of these feeders needs to communicate with OpenPNP in some way. 
@@ -49,7 +47,7 @@ Pros:
 * It's reliable. Resistor voltage dividers would likely work well with the sufficiently precise resistors, but digital data storage is definitely preferable to analog.
 
 Cons:
-* The ID isn't visible inherently by observing the components. This can be mitigated by adding some silkscreen area on the board to write it!
+* The ID isn't visible inherently by observing the components. This can be mitigated by adding some silkscreen area on the board to write it! It also can be quickly viewed using the LEDs on the feeder.
 * This method requires programming. This is acceptable only because 1) it's a one time process that only needs to happen at setup, and 2) it can be done by the feeder, so anyone can do the programming pretty easily.
 
 ## Closed-Loop Control
