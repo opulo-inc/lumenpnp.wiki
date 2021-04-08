@@ -43,6 +43,7 @@ Fully working and tested machine with all core functionality. **We recommended t
     - Complete and accurate Bill of Materials, tracked and updated with the repository
     - Complete and accurate build guide
     - Complete and accurate usage guide
+- Lifetime testing across all of these subsections, picking and placing full panels using multiple feeders, utilizing a tuned vision pipeline
 
 
 ### Milestone 3 - Paste Support
