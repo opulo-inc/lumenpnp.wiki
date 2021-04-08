@@ -89,7 +89,7 @@ Work is being done clean up the firmware and support the feeder communication pr
 ## OpenPnP
 Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious and less than ideal for the hardware features available to us. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included.
 
-## Mobo Firmware
+## Marlin
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
 * RS-485 support (effectively UART out with a dedicated pin for RTS)
 * ADC support (for reading an analog voltage from the vacuum sensors)
