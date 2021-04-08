@@ -68,43 +68,28 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
--last updated 2020-12-28-
+-last updated 2021-04-08-
 
 ## Motherboard
-Right now, the motherboard design is very nearly finished. Any design changes will likely not be functional changes, but instead board layout and connector changes. The only thing that might functionally change are:
-* Adding header for E-Stop
-* Switching out the opamp and instrumentation amplifier circuit for an HX711 for the vacuum sensors. This is very low on the list of priorities and might not happen.
+### Branch - `mobo-rev03`
+We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 almost has a schematic design freeze! Mostly everything has been decided, but there are a few loose ends to tie up before routing begins.
 
 ## Frame
-The frame is undergoing an overhaul at the moment, which resides in the `master` branch. These updates:
-* Give the camera more space to observe parts on feeders before picking
-* Add proper part number versioning to all parts
-* Switches all CAD to FreeCAD so PRs can be accepted
-* Improved limit switch mounting
-* Improved method for tensioning gantries
-* Added mounting points to attach the Index to a table
-* Improved cable management with dedicated umbilical cable mounts and cable guides
-* Dampened mount for the vacuum pump to not interfere with the camera
-* Updated BOM including all tubing and pneumatic connectors necessary
+### Branch - `cad-pn`
+The frame CAD is currently usable, but not ideal. The main issue with the CAD is how tensioning the belts is done (effectively brute force). We are working on adding screw-driven tensioning to all three linear axes, and improving the way tensioning the V-slot rollers is handled for the X axis.
+The CAD also has some issues with file integrity, given how initial passes of the design were performed in FreeCAD.
+Lastly, the Bill of Materials for the frame is hilariously out of date, and is being reconstructed.
 
 ## Feeders
-The feeder architecture is pretty well defined, but there are still required changes before it can be recommended that they are built. A new revision is currently being worked on, which will include the following:
-* Mechanical lock to hold the feeder onto the rail
-* Finalized feeder identification method and connection to the feeder floor
-* Updated indexing wheel PCB
-* Magnetic sensor for detecting film tension
-* Improved CAD for more reliable tape movement and less friction
-* All CAD in FreeCAD
+### Branch - `feeder-rev05`
+The fifth revision of the feeder PCB has been ordered and locked. The only real change from REV04 is the fact that the 5v power bus is no longer supported, and the feeder now needs the 12/24v rail as power input.
+Work is being done clean up the firmware and support the feeder communication protocol which will be coming from OpenPnP
 
-## Software
-### OpenPnP
+## OpenPnP
 Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious and less than ideal for the hardware features available to us. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included.
 
-### Mobo Firmware
+## Mobo Firmware
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
 * RS-485 support (effectively UART out with a dedicated pin for RTS)
 * ADC support (for reading an analog voltage from the vacuum sensors)
 * Board Config (having a specific board type for the Index Mobo with all the correct pin mappings)
-
-### Feeder Firmware
-Feeder firmware is much easier to edit and update because it is not based on an existing open source project. Working firmware has been written for the feeder to receive commands over RS-485 and execute them. We are currently working on rewriting it to support a specific protocol we created for motherboard <-> feeder communication.
