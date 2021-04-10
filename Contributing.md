@@ -46,7 +46,7 @@ Versioning for the Index and all of its parts is important for tracking which pa
 where:
 * `PRT` is a capital, three letter part type designator. This says what kind of part it is.
 * `0001` is a part ID unique within the part type designator. For example, IJM-0001-00 and FDM-0001-00 are valid, unique part numbers.
-* `00` is the revision. Any time there is a design change, no matter how small, the revision number needs to be incremented. This only counts for actual changes in the design. Assembly instructions or vendor changes should not cause an uprev.
+* `00` is the revision. Any time there is a design change that gets merged into the Master branch, no matter how small, the revision number needs to be incremented. This only counts for actual changes in the design. Assembly instructions or vendor changes should not cause an uprev.
 
 Below is a list of valid part type designators:
 * OTS - Off The Shelf. Can be purchased directly from a vendor.
@@ -70,6 +70,7 @@ The following are standards that we adopt across the project. They help make the
 * For parts such as connectors, jacks, and other large parts, use a hybrid footprint. This means using a footprint that allows for both a THT and an SMD part to occupy the same space.
 * If possible, use components that are already in the BOM to reduce unique part count.
 * Ensure that any components added to the BOM have at least two sources that ship globally with large stock (Digikey, Mouser, LCSC are good ones to check).
+* When a new feature branch is made for a new revision of a PCB, immediately commit and push a change to the board's silkscreen, incrementing the revision number, and appending "-BETA" to it. For example, if making a new branch for REV02 of the feeder PCB, make a new branch off of the Master branch titled "feeder-rev02" and update the silkscreen label from "REV01" to ""REV02-BETA". The "-BETA" indicates that this version of the board is not an official release, and could still have issues or be incomplete. Once BETA versions of the board have been ordered, tested, and validated, along with any code or CAD updates associated with the PCB uprev, a final commit on the "feeder-rev02" branch removes the "-BETA" from the silkscreen, and it should be deleted after merging into Master.
 
 ## Full Workflow
 1. Hop in the [Discord](https://discordapp.com/invite/TCwy6De) and chat about the changes you'd like to make. Be sure to include the issue number that your change will address. (No issue yet? Make one, and mention it when discussing in Discord.)
