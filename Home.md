@@ -83,7 +83,7 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-- last updated 2021-04-27 -
+_**last updated 2021-04-27**_
 
 ## Motherboard
 ### Branch - `mobo-rev03`
