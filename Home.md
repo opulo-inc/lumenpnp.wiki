@@ -83,11 +83,11 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
--last updated 2021-04-08-
+- last updated 2021-04-27 -
 
 ## Motherboard
 ### Branch - `mobo-rev03`
-We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 almost has a schematic design freeze! Mostly everything has been decided, but there are a few loose ends to tie up before routing begins.
+We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 is routed and undergoing design review!
 
 ## Frame
 ### Branch - `cad-pn`
@@ -97,11 +97,14 @@ Lastly, the Bill of Materials for the frame is hilariously out of date, and is b
 
 ## Feeders
 ### Branch - `feeder-rev05`
-The fifth revision of the feeder PCB has been ordered and locked. The only real change from REV04 is the fact that the 5v power bus is no longer supported, and the feeder now needs the 12/24v rail as power input.
+The fifth revision of the feeder PCB is in progress. There are a few changes from REV04: 
+- The 5v power bus is no longer supported, and the feeder now needs the 12/24v rail as power input.
+- Added boot button
+- Improved footprint for feeder floor interface for proper connection order
 Work is being done clean up the firmware and support the feeder communication protocol which will be coming from OpenPnP
 
 ## OpenPnP
-Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious and less than ideal for the hardware features available to us. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included.
+Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious and less than ideal for the hardware features available to us. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included. 
 
 ## Marlin
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
