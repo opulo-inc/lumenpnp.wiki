@@ -35,20 +35,32 @@ Fully working and tested machine with all core functionality. **We recommended t
     - XYZ and rotation motion precise enough for 0603 placement
     - All printed parts designed for minimal/zero support material
     - All machine actuators (motors, pumps, lights, etc) lifetime tested
-- Feeder
-    - Communication protocol implemented and tested
-    - Lifetime testing of mechanical functions across all four supported tape widths
 - OpenPnP
     - Tuned and validated machine.xml file
-    - Custom Index Feeder type merged into mainline OpenPnP
 - Docs 
     - Complete and accurate Bill of Materials, tracked and updated with the repository
     - Complete and accurate build guide
     - Complete and accurate usage guide
-- Lifetime testing across all of these subsections, picking and placing full panels using multiple feeders, utilizing a tuned vision pipeline
+- Lifetime testing across all of these subsections, picking and placing full panels, utilizing a tuned vision pipeline
+
+### Milestone 3 - Feeder Integration
+#### Status: 🧑‍💻 IN PROGRESS
+Fully working and tested machine with integrated Index Feeder support. This milestone includes:
+- Feeder
+    - Communication protocol implemented and tested in feeder firmware
+    - Lifetime testing and validation of mechanical functions across all four supported tape widths
+- OpenPnP
+    - Custom Index Feeder type merged into mainline OpenPnP
+- Marlin
+    - Full support for communicating with feeders using RS-485
+- Docs 
+    - Complete and accurate Bill of Materials, tracked and updated with the repository
+    - Complete and accurate build guide
+    - Complete and accurate usage guide
+- Lifetime testing across all of these subsections, picking and placing full panels using multiple feeders
 
 
-### Milestone 3 - Paste Support
+### Milestone 4 - Paste Support
 #### Status: 🧑‍💻 IN PROGRESS
 A fully working and tested paste dispensing upgrade for the Index. This includes:
 - Software solution for toolpathing and execution of the paste head (reimplementing in OpenPnP or creating separate tool)
@@ -57,7 +69,7 @@ A fully working and tested paste dispensing upgrade for the Index. This includes
 - Complete and accurate build guide
 - Complete and accurate usage guide
 
-### Milestone 4 - Automation Upgrade
+### Milestone 5 - Automation Upgrade
 #### Status: 🧑‍💻 IN PROGRESS
 The automation upgrade includes a conveyor belt and PCB panel hopper for automatically loading in panels to be pasted and placed. This includes:
 - Finalized and lifetime tested hopper and conveyor design and firmware
@@ -66,7 +78,7 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 - Complete and accurate build guide
 - Complete and accurate usage guide
 
-### Milestone 5 - Reflow Integration
+### Milestone 6 - Reflow Integration
 #### Status: 🔜 NOT STARTED
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
