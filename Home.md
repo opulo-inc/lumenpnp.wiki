@@ -83,17 +83,15 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-_**last updated 2021-04-27**_
+_**last updated 2021-06-07**_
 
 ## Motherboard
 ### Branch - `mobo-rev03`
-We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 is routed and undergoing design review!
+We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 beta boards have been ordered by a few folks, and we're working on validating them and updating the Marlin config to support them! There will be an official release pending any changes or edits required.
 
 ## Frame
 ### Branch - `cad-pn`
-The frame CAD is currently usable, but not ideal. The main issue with the CAD is how tensioning the belts is done (effectively brute force). We are working on adding screw-driven tensioning to all three linear axes, and improving the way tensioning the V-slot rollers is handled for the X axis.
-The CAD also has some issues with file integrity, given how initial passes of the design were performed in FreeCAD.
-Lastly, the Bill of Materials for the frame is hilariously out of date, and is being reconstructed.
+The frame CAD has recently been reworked to fix a number of issues, and add screw-driven belt tensioning to the X and Y axis, along with better tension adjustment for the Z axis. The assembly now includes all hardware needed to build an Index. The bill of materials is vastly improved and now reflects the state of the CAD. There is a pending Pull Request from sphawes/index into the `cad-pn` branch; after this gets merged, the update will get merged into the mainline source.
 
 ## Feeders
 ### Branch - `feeder-rev05`
