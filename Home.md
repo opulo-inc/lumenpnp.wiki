@@ -28,7 +28,7 @@ Core functionality of all basic PnP actions working as tests, using final archit
 - Driving the machine using OpenPnP
 - Motherboard that supports these functions 
 
-### Milestone 2 - Minimum Viable Product
+### Milestone 2 - Minimum Viable Product (MVP)
 #### Status: 🧑‍💻 IN PROGRESS
 Fully working and tested machine with all core functionality. **We recommended that folks wait until this milestone is complete before building for practical usage, as opposed to R&D purposes.** This milestone includes:
 - Index PnP
