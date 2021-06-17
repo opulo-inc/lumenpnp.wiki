@@ -39,6 +39,7 @@ The only files that we lock using `git lfs` are `.FStd` files (for FreeCAD), plu
 Now that you've cloned your fork to your machine and have some files locked, it's time to get going! Make sure that your fork is up to date with the main repo (you can see how to do that [here](https://www.youtube.com/watch?v=deEYHVpE1c8&ab_channel=FaradayAcademy)). Checkout the relevant feature branch in your fork and go for it! Commit frequently with descriptive commit messages. Once you're finished, push up to your fork and file a Pull Request. Be sure to tag any relevant Issues that your PR is relevant to or solves.
 
 ### Versioning
+#### Part Numbers
 Versioning for the Index and all of its parts is important for tracking which part versions are included in which build. Every component in the Index has a unique **part number**. All part numbers refer to a single component in the machine. A list of every part number in the project is in `parts.csv` in the root directory of this repo. Refer to this before adding a part number to ensure there are no repeats. Product-specific parts should live within the product's dedicated folder. Parts that can be shared (like hardware, connectors, etc) are stored in the `lib` folder. The format for part numbers are as follows:
 
 `PRT-0001-00`
@@ -52,6 +53,12 @@ Below is a list of valid part type designators:
 * OTS - Off The Shelf. Can be purchased directly from a vendor.
 * FDM - Fused Deposition Modeling. A part printed on an FDM machine.
 * PCB - Printed Circuit Board. Just references the actual board itself, not the components that populate it (which are considered OTS).
+
+#### Build Numbers
+There are also version numbers for releases, called **build numbers**. There's a release every time a feature or bugfix branch is merged into master, and there's a new valid configuration of the machine. Releases are tagged using a version number in the style of [semantic versioning](https://semver.org/), where, in part number `vA.B.C`:
+- `A` uprevs indicate a large change in the project that could be backwards-compatibility breaking, or major releases with lots of significant updates. (eg. switching from voltage dividers to 1-Wire EEPROMs for feeder slot IDs. This changes things in lots of areas of the project, and is backwards compatibility breaking.)
+- `B` uprevs indicate feature adds, large code reworks, CAD improvements, PCB revision releases, and other moderate changes. These are backwards compatible.
+- `C` uprevs indicate small bug fixes, typos, or other small changes. 
 
 ### Standards
 The following are standards that we adopt across the project. They help make the Index easier to build, reduce part count, and reduce cost.
