@@ -1,14 +1,16 @@
 As we're bringing up the Mobo Rev03 motherboard, let's keep track of issues we know about.
 
 # Issues
-## Caps for main chip crystal should be 10 pF (who found it?)
-- [ ] Confirmed? (who confirmed it?)
+## Caps for main chip crystal should be 10 pF (@daveismith/@sphawes)
+Note: The values on the BOM are 22pF and do not work. This appears to only affect the ability to use the DFU bootloader over USB. Current calculations indicate the value should probably be about 18pF but experimentation has shown that 16pF doesn't work, but 10pF does. It's been confirmed by both @daveismith & @sphawes that replacing C2 & C4 with 10pF caps enables the DFU bootloader.
+- [x] Confirmed? (@daveismith/@sphawes)
 - [ ] Fixed in next revision?
 
-## Silkscreen +/- for main power is backwards (who found it?)
-- [ ] Confirmed? (who confirmed it?)
+## Silkscreen +/- for main power is backwards (Triton)
+- [x] Confirmed? (@G-Pereira)
 - [ ] Fixed in next revision?
 
 ## The RS485 chip may not like being on a software serial port (Justin Nesselrotte)
 - [ ] Confirmed? (who confirmed it?)
+  - seems to be fixed with some code changes which were introduced in https://github.com/index-machines/Marlin/pull/3
 - [ ] Fixed in next revision?
