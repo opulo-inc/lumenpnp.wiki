@@ -14,3 +14,7 @@ Note: The values on the BOM are 22pF and do not work. This appears to only affec
 - [ ] Confirmed? (who confirmed it?)
   - seems to be fixed with some code changes which were introduced in https://github.com/index-machines/Marlin/pull/3
 - [ ] Fixed in next revision?
+
+## Labels for the Host USB data lines are flipped (Arturo182)
+- [ ] Confirmed? (who confirmed it?)
+- [ ] Fixed in next revision?
