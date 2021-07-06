@@ -20,3 +20,7 @@ Note (EdHayes3): Many Crystals have built in capacitance. Check datasheet. May n
 ## Labels for the Host USB data lines are flipped (Arturo182)
 - [ ] Confirmed? (who confirmed it?)
 - [ ] Fixed in next revision?
+
+## Endstop connectors have the supply pins swapped (G-Pereira)
+- [ ] Confirmed? (who confirmed it?)
+- [ ] Fixed in next revision?
