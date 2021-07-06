@@ -5,7 +5,7 @@ As we're bringing up the Mobo Rev03 motherboard, let's keep track of issues we k
 Note: The values on the BOM are 22pF and do not work. This appears to only affect the ability to use the DFU bootloader over USB. Current calculations indicate the value should probably be about 18pF but experimentation has shown that 16pF doesn't work, but 10pF does. It's been confirmed by both @daveismith & @sphawes that replacing C2 & C4 with 10pF caps enables the DFU bootloader.
 Note (EdHayes3): Many Crystals have built in capacitance. Check datasheet. May not need external capacitors. Selected one looks to have the capacitance included.
 
-- [x] Confirmed? (@daveismith/@sphawes)
+- [x] Confirmed? (@daveismith/@sphawes/@G-Pereira)
 - [ ] Fixed in next revision?
 
 ## Silkscreen +/- for main power is backwards (Triton)
@@ -18,9 +18,9 @@ Note (EdHayes3): Many Crystals have built in capacitance. Check datasheet. May n
 - [ ] Fixed in next revision?
 
 ## Labels for the Host USB data lines are flipped (Arturo182)
-- [ ] Confirmed? (who confirmed it?)
+- [x] Confirmed? (@G-Pereira)
 - [ ] Fixed in next revision?
 
-## Endstop connectors have the supply pins swapped (G-Pereira)
-- [ ] Confirmed? (who confirmed it?)
+## Endstop connectors have the supply pins swapped (@G-Pereira)
+- [x] Confirmed? (@G-Pereira)
 - [ ] Fixed in next revision?
