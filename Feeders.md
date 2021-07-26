@@ -2,7 +2,7 @@
 This project is an open source pick and place feeder. The idea is to have a relatively cheap machine that very precisely indexes standard feeder tape. It should be able to be fabricated at home with hobbyist tools, or in mass production.
 
 # Industry Standards
-There are a number of standard dimensions utilized in pick and place (pnp) machines. These mostly revolve around the tape, as this is the thing that needs to be precisely actuated, so it must be a fairly reliable constant. [Here's a document](https://drive.google.com/file/d/1e4oL62z0AR9AyXvKuzQgTTsrHTRFLdft/view?usp=sharing) laying out most of these metrics.
+There are a number of standard dimensions utilized in pick and place (pnp) machines. These mostly revolve around the tape, as this is the thing that needs to be precisely actuated, so it must be a fairly reliable constant. [Here's a document](http://noel.feld.cvut.cz/hw/motorola/books/sg73/pdf/5_12tape_msg.pdf) laying out most of these metrics.
 
 # Requirements
 The feeder must:
