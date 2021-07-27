@@ -33,6 +33,6 @@ Note (EdHayes3): Many Crystals have built in capacitance. Check datasheet. May n
 - [x] Confirmed? (Justin Nesselrotte)
 - [ ] Fixed in next revision?
 
-## Y Motor driver circuits have both coils swapped so one motor is not the reverse of the other (@G-Pereira)
+## Y + A Motor driver circuits have both coils swapped so one motor is not the reverse of the other (@G-Pereira)
 - [x] Confirmed? (Justin Nesselrotte)
 - [ ] Fixed in next revision?
