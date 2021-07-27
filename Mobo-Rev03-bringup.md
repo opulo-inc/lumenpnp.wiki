@@ -22,5 +22,17 @@ Note (EdHayes3): Many Crystals have built in capacitance. Check datasheet. May n
 - [ ] Fixed in next revision?
 
 ## Endstop connectors have the supply pins swapped (@G-Pereira)
-- [x] Confirmed? (@G-Pereira)
+- [x] Confirmed? (Justin Nesselrotte)
+- [ ] Fixed in next revision?
+
+## Motor driver circuits have a 10k resistor instead of a 1k resistor for cs/uart configuration (@G-Pereira)
+- [x] Confirmed? (Justin Nesselrotte)
+- [ ] Fixed in next revision?
+
+## Motor driver circuits have MS2_CS_UART configuration selector connected to 3.3V instead of CS_UART (@G-Pereira)
+- [x] Confirmed? (Justin Nesselrotte)
+- [ ] Fixed in next revision?
+
+## Y Motor driver circuits have both coils swapped so one motor is not the reverse of the other (@G-Pereira)
+- [x] Confirmed? (Justin Nesselrotte)
 - [ ] Fixed in next revision?
