@@ -27,6 +27,13 @@ Cons:
 * The ID isn't visible inherently by observing the components. This can be mitigated by adding some silkscreen area on the board to write it!
 * This method requires programming. This is acceptable only because 1) it's a one time process that only needs to happen at setup, and 2) it can be done by the feeder, so anyone can do the programming pretty easily.
 
+### Why aren't you using that microcontroller for the feeder/mobo? It's sold out!
+Building a board at all during a global silicon shortage is tough work! Designing a PnP that others will build has additional challenges as well. We chose two very popular chips, the STM32F407VET6 and the STM32F103C8T6 to be the main processor for the motherboard and feeders, respectively. As chips start to come back in stock, we suspect those chips will be available faster than other chips.
+
+We probably could also run on other chips (like attiny's) for things like the feeder, but we want to validate the full functionality of it all before designing many different variants and writing firmware to handle each of those variants. The reality is, those chips may also become scarce making a lot of our work be in vain.
+
+The project has secured a number of chips for the main motherboard and the project can be used without index feeders, as those chips are the ones we're most worried about. Time will tell what the best options for everything will be, and none of us can predict the future. We're just as frustrated by the shortage as you are. :)
+
 # Things We've Tried
 The following is a list of design decisions we've chosen not to make. Please do not suggest we implement these as they've already been considered and deemed not worth doing (unless of course you have reasoning that makes our reasoning irrelevant!).
 ## Feeders
