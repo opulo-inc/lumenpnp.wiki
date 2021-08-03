@@ -13,8 +13,9 @@ Note (EdHayes3): Many Crystals have built in capacitance. Check datasheet. May n
 - [ ] Fixed in next revision?
 
 ## The RS485 chip may not like being on a software serial port (Justin Nesselrotte)
-- [ ] Confirmed? (who confirmed it?)
+- [x] Confirmed? (Justin Nesselrotte on video call with other devs)
   - seems to be fixed with some code changes which were introduced in https://github.com/index-machines/Marlin/pull/3
+  - Nope, not fixed, you can't run multiple software serial devices and have multiple listen.
 - [ ] Fixed in next revision?
 
 ## Labels for the Host USB data lines are flipped (Arturo182)
