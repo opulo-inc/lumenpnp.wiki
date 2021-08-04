@@ -101,29 +101,25 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-_**last updated 2021-06-07**_
+_**last updated 2021-08-03**_
 
 ## Motherboard
 ### Branch - `mobo-rev03`
-We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 beta boards have been ordered by a few folks, and we're working on validating them and updating the Marlin config to support them! There will be an official release pending any changes or edits required.
+We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 beta boards have been ordered and spun up by a number of folks. We found a few small bugs, which are listed [here](https://github.com/index-machines/index/wiki/Mobo-Rev03-bringup), and are being addressed in a second, quick-turn beta to validate that the bugs are fixed. Upon this confirmation, the REV03 design will be released onto the master branch as an official release!
 
 ## Frame
-### Branch - `cad-pn`
-The frame CAD has recently been reworked to fix a number of issues, and add screw-driven belt tensioning to the X and Y axis, along with better tension adjustment for the Z axis. The assembly now includes all hardware needed to build an Index. The bill of materials is vastly improved and now reflects the state of the CAD. There is a pending Pull Request from sphawes/index into the `cad-pn` branch; after this gets merged, the update will get merged into the mainline source.
+### Branch - None currently
+As we approach getting a solid CAD build of the machine, small changes like updating hardware count or tuning prints are added. Stuart Pittaway has an excellent update to the Z axis that is currently in review.
 
 ## Feeders
-### Branch - `feeder-rev05`
-The fifth revision of the feeder PCB is in progress. There are a few changes from REV04: 
-- The 5v power bus is no longer supported, and the feeder now needs the 12/24v rail as power input.
-- Added boot button
-- Improved footprint for feeder floor interface for proper connection order
-Work is being done clean up the firmware and support the feeder communication protocol which will be coming from OpenPnP
+### Branch - `feeder-firmware`
+The main active bit of development on the feeders is the firmware, ensuring that it works well and communicates over RS-485 back to the motherboard properly.
 
 ## OpenPnP
-Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious and less than ideal for the hardware features available to us. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included. 
+Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included. 
 
 ## Marlin
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
 * RS-485 support (effectively UART out with a dedicated pin for RTS)
-* ADC support (for reading an analog voltage from the vacuum sensors)
+* External ADC support (for reading an analog voltage from a dedicated ADC IC connected to the vacuum sensors)
 * Board Config (having a specific board type for the Index Mobo with all the correct pin mappings)
