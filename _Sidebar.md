@@ -1,1 +1,0 @@
-[FAQ](https://github.com/sphawes/index/wiki/FAQ)
