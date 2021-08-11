@@ -10,6 +10,10 @@ If "done" means "no new updates," then hopefully never! Adding features and impr
 ### Can you update the repo?
 This repository is updated continuously. All work is pushed on a daily basis to the relevant feature branch. If you don't see updates in the repo, it's likely you're looking in master and the changes are in another branch.
 
+### Where can I buy the parts to build one?
+Every time we make an update to the mechanical CAD, we reexport a new BOM (Bill of Materials). This lives in the repo, found [here](https://github.com/index-machines/index/blob/master/pnp/INDEX%20BOM%20-%20MECH.csv). If you want the BOM from a different branch, just select a different branch and look for the same file.
+For circuit boards, we're currently tracking components in the KiCad file itself, and upon every push to GitHub we have a CI that creates an `export` folder with a ton of useful files, like a CSV BOM, BOMs meant for certain board houses, gerber files, and an IBOM population guide HTML page. This folder can be found in the directory with the PCBs design files.
+
 ### Why are you using Marlin? Isn't Smoothieware the official firmware supported by OpenPnP?
 Yes, Smoothieware is the officially supported firmware by OpenPnP, but 1) that comment was written ages ago, much earlier in Marlin's development, and 2) getting it to talk to Marlin isn't very difficult. Marlin is also designed to be super flexible across multiple different hardware platforms, making it a great choice for people that want to design their own board, or modify the Index motherboard in some way.
 
