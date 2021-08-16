@@ -101,11 +101,11 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-_**last updated 2021-08-03**_
+_**last updated 2021-08-16**_
 
 ## Motherboard
-### Branch - `mobo-rev03`
-We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 beta boards have been ordered and spun up by a number of folks. We found a few small bugs, which are listed [here](https://github.com/index-machines/index/wiki/Mobo-Rev03-bringup), and are being addressed in a second, quick-turn beta to validate that the bugs are fixed. Upon this confirmation, the REV03 design will be released onto the master branch as an official release!
+#### Branch - `mobo-rev03`
+We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 beta boards have been ordered and spun up by a number of folks. We found a few small bugs, which are listed [here](https://github.com/index-machines/index/wiki/Mobo-Rev03-bringup), and are being addressed in a second, quick-turn beta to validate that the bugs are fixed. This second beta has been ordered, and spun up, confirming that all problems have been addressed! The final check before release is making sure our RS-485 implementation in Marlin works with the hardware serial pins we've selected. Upon this confirmation, the REV03 design will be released onto the master branch as an official release!
 
 ## Frame
 ### Branch - None currently
@@ -116,7 +116,7 @@ As we approach getting a solid CAD build of the machine, small changes like upda
 The main active bit of development on the feeders is the firmware, ensuring that it works well and communicates over RS-485 back to the motherboard properly.
 
 ## OpenPnP
-Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious. We are currently working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included. 
+Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious. There is currently a PR open with an actively developed config file that is being tuned. We are also working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included. 
 
 ## Marlin
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
