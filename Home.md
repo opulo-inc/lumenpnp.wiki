@@ -101,15 +101,14 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-_**last updated 2021-08-16**_
+_**last updated 2021-09-08**_
 
 ## Motherboard
-#### Branch - `mobo-rev03`
-We are working on releasing a new revision of the motherboard, REV03. This revision is intended to be very stable and unchanging for quite some time, supporting all future functionality outlined in the Milestones. At the moment, Motherboard REV03 beta boards have been ordered and spun up by a number of folks. We found a few small bugs, which are listed [here](https://github.com/index-machines/index/wiki/Mobo-Rev03-bringup), and are being addressed in a second, quick-turn beta to validate that the bugs are fixed. This second beta has been ordered, and spun up, confirming that all problems have been addressed! The final check before release is making sure our RS-485 implementation in Marlin works with the hardware serial pins we've selected. Upon this confirmation, the REV03 design will be released onto the master branch as an official release!
+The third revision of the motherboard has been released! This release was tagged v1.2.0. This board has seen two beta builds, meaning the circuit and layout has been tested and tuned. Check out the release notes to learn more about it!
 
-## Frame
-### Branch - None currently
-As we approach getting a solid CAD build of the machine, small changes like updating hardware count or tuning prints are added. Stuart Pittaway has an excellent update to the Z axis that is currently in review.
+## Ring Light
+### Branch - `ring-light-pinout`
+The pinout on the ring light board did not match that of the motherboard, in pinout or in connector type. The ring light has been uprevved with improved fiducials, a better connector footprint, a decoupling cap, and updated cad to accept THT pins. This branch is staged to be merged into master.
 
 ## Feeders
 ### Branch - `feeder-firmware`
@@ -122,4 +121,4 @@ Currently, stock OpenPnP can be used with the Index, but configuration is a bit 
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
 * RS-485 support (effectively UART out with a dedicated pin for RTS)
 * External ADC support (for reading an analog voltage from a dedicated ADC IC connected to the vacuum sensors)
-* Board Config (having a specific board type for the Index Mobo with all the correct pin mappings)
+* Board Config (having a specific board type for the Index Mobo with all the correct pin mappings). Index config has been pulled into a bugfix branch of the official Marlin repo, and the the same goes for the Index configuration into the Marlin-Configurations repo. They will likely be introduced to mainline in the next Marlin release.
