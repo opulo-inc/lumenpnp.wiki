@@ -96,13 +96,13 @@ The following are standards that we adopt across the project. They help make the
 All feature requests, bugs, and planned enhancements are logged as Issues in Github. There are multiple different tags that we use to keep track of them. There are four types of tags:
 
 **Product:**
-These indicate which product the issue is relevant to. Either `index` or `feeder`
+These indicate which product the issue is relevant to. Choose `index pnp`, `mobo`, or `feeder`
 
 **Type:**
 These indicate if it's fixing an active problem, or an improvement. Either `bug` or `enhancement`
 
 **Discipline:**
-These indicate what skillset is required to complete the task. All relevant from the following should be chosen: `cad`, `code`, `pcb`, or `documentation`
+These indicate what skillset is required to complete the task. All relevant from the following should be chosen: `cad`, `code`, `pcb`, `automation`, or `documentation`
 
 **Misc:**
-These indicate an extra bit of info that can be helpful to filter by. `marlin` and `openpnp` are included because sorting by these tags can help bundle changes into the same PR for less interference with an existing project. `help wanted` and `good first issue` are helpful for folks looking to help contribute. `requires validation` indicates a bit of prototype and testing work needs to be done before work on the issue can begin. `wontfix` is for issues we've decided not to pursue.
+These indicate an extra bit of info that can be helpful to filter by. `marlin` and `openpnp` are included because sorting by these tags can help bundle changes into the same PR for less interference with an existing project. `help wanted` and `good first issue` are helpful for folks looking to help contribute. `requires validation` and `discuss` indicate a bit of prototype, testing, or conversation needs to be done before work on the issue can begin. `wontfix` is for issues we've decided not to pursue. `duplicate` is for issues that already have an issue, and should be closed shortly after tagging as such.
