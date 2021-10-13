@@ -29,7 +29,7 @@ Git LFS is a tool for tracking and managing large binary files using git. We use
 
 The ability to lock files is unfortunately only available to accounts that have been given Collaborator credentials. Instead of locking files yourself, have a Collaborator lock them in your stead. If you haven't already, join the [Discord Server](https://discordapp.com/invite/TCwy6De) and ask about getting files locked in the #index-dev channel. If you do have Collaborator status on Github, you can lock individual files with `git lfs lock FILENAME --remote upstream` where "upstream" is the name of the remote for the official Index Machines repo, not your own fork. Locking your own fork doesn't show up for others, so be sure to lock the official repo. There's also a script in the root directory of the repo called `lfs.sh` that helps with bulk locking files. Run the script without arguments to see usage instructions. When running the script, always append `"--remote upstream"` to select the official remote, just like when locking manually.
 
-First, notify the Discord server that you are (if you have the permissions) or would like to lock certain files to work on. After they are locked, make your edits and file a PR to a feature/bugfix branch in the main repo (you might need to ask a Collaborator to do this for you). Once your work has been merged into the master branch, release the lock or have a Collaborator do it for you.
+First, notify the Discord server that you are (if you have the permissions) or would like to lock certain files to work on. After they are locked, make your edits and file a PR to a PCB uprev branch, or the `cad-staging` branch in the main repo (feature or bugfix branches with only code do not require locking; have a Contributor make a branch in the main repo for your edits if the branch does not already exist). Once your work has been merged into the main index repo, release the lock or have a Collaborator do it for you.
 
 Even though you won't be locking files yourself, you still need Git LFS installed to view the files. Instead of storing the binary directly in the repo, Git LFS just stores a hash of the file in the repo, and puts the binary in a separate server. If you don't have LFS installed, some files might not be able to open properly. If you have it installed, Git LFS will take care of everything behind the scenes and your normal git commands will work as expected.
 
@@ -37,12 +37,28 @@ The only files that we lock using `git lfs` are `.FStd` files (for FreeCAD), plu
 
 **It's important to note that if you don't have the files locked before you start working, we might not be able to merge your work. Make sure to get any KiCAD or FreeCAD files locked before starting work.**
 
+## Branch Methodology
+We are using Git for some things it's not designed to be used for, so we have a very considered branch methodology so that things can work well together. Please be sure to follow the guidelines below.
+
+In general, we only ever merge to master from another branch in the Index repo. Do not file a pull request to the master branch.
+
+### CAD
+Locking files with Git LFS solves the problem of impossible merge conflicts, but if no one is allowed to touch those files until they're merged, that greatly blocks progress. To address this, we maintain a `cad-staging` branch. This branch is the equivalent of the Solidworks PDM Vault, where files can be checked in and out quickly and easily, and edits are pushed often. One person could lock a file, edit it, push it to the `cad-staging` branch, and unlock in a matter of minutes. Immediately, other folks can pull down those changes and make edits on the same file, not at all blocked by a PR that is still being validated. Once the `cad-staging` branch is ready for release, it's merged into `master`, but not deleted. It is a perpetual branch upon which all CAD changes are made.
+
+**All CAD changes must be made to the `cad-staging` branch.** If you're a contributor, commit directly to the branch. If you're not, have a Contributor lock the files for you, and file a PR from your fork to the `cad-staging` branch. Have the lock removed once your PR gets merged. If you're making a larger change that requires a code/PCB change along with the CAD, file a PR to the relevant feature branch with the PCB and code changes, and commit your CAD changes directly to `cad-staging`.
+
+### PCBs
+PCB progress is done in a branch dedicated to the next revision of the PCB (for example, a `mobo-rev04` branch). This branch is in the index-machines/index repository. If you're a contributor, lock the files you're working on, commit directly to the feature branch, then unlock them. If you're not, have a Contributor lock the files for you, make your edits, and file a PR from your fork to the relevant feature branch. When the board is validated and ready for release, the branch is merged into `master` and the feature branch is closed. Relevant code to the PCB change can also be included in this feature branch, but **not CAD changes**.
+
+### Code
+Code is much, much easier to handle in git. Features or bugfixes get their own branch in the index-machines/index repo, and, just like with CAD and ECAD, Contributors can commit directly to the branch, folks that aren't can file a PR to that branch. **No CAD or ECAD changes should be in these branches.**
+
 ## Making a Change
 Now that you've cloned your fork to your machine and have some files locked, it's time to get going! Make sure that your fork is up to date with the main repo (you can see how to do that [here](https://www.youtube.com/watch?v=deEYHVpE1c8&ab_channel=FaradayAcademy)). Checkout the relevant feature branch in your fork and go for it! Commit frequently with descriptive commit messages. Once you're finished, push up to your fork and file a Pull Request. Be sure to tag any relevant Issues that your PR is relevant to or solves.
 
 ### Versioning
 #### Part Numbers
-Versioning for the Index and all of its parts is important for tracking which part versions are included in which build. Every component in the Index has a unique **part number**. All part numbers refer to a single component in the machine. A list of every part number in the project is in `parts.csv` in the root directory of this repo. Refer to this before adding a part number to ensure there are no repeats. Product-specific parts should live within the product's dedicated folder. Parts that can be shared (like hardware, connectors, etc) are stored in the `lib` folder. The format for part numbers are as follows:
+Versioning for the Index and all of its parts is important for tracking which part versions are included in which build. Every component in the Index has a unique **part number**. All part numbers refer to a single component in the machine. A list of every part number in the project is in `parts.csv` in the root directory of this repo. Refer to this before adding a part number to ensure there are no repeats. You should have the `parts.csv` file locked when editing, and commit to the `cad-staging` branch. Product-specific parts should live within the product's dedicated folder. Parts that can be shared (like hardware, connectors, etc) are stored in the `lib` folder. The format for part numbers are as follows:
 
 `PRT-0001-00`
 
@@ -53,11 +69,12 @@ where:
 
 Below is a list of valid part type designators:
 * OTS - Off The Shelf. Can be purchased directly from a vendor.
+* CSM - Cut Sheet Metal. Lasercut or waterjet cut sheet metal part.
 * FDM - Fused Deposition Modeling. A part printed on an FDM machine.
 * PCB - Printed Circuit Board. Just references the actual board itself, not the components that populate it (which are considered OTS).
 
 #### Build Numbers
-There are also version numbers for releases, called **build numbers**. There's a release every time a feature or bugfix branch is merged into master, and there's a new valid configuration of the machine. Releases are tagged using a version number in the style of [semantic versioning](https://semver.org/), where, in part number `vA.B.C`:
+There are also version numbers for releases, called **build numbers**. There's a release every time a feature or bugfix branch is merged into master, and there's a new tag on the `master` branch. Releases are tagged using a version number in the style of [semantic versioning](https://semver.org/), where, in part number `vA.B.C`:
 - `A` uprevs indicate a large change in the project that could be backwards-compatibility breaking, or major releases with lots of significant updates. (eg. switching from voltage dividers to 1-Wire EEPROMs for feeder slot IDs. This changes things in lots of areas of the project, and is backwards compatibility breaking.)
 - `B` uprevs indicate feature adds, large code reworks, CAD improvements, PCB revision releases, and other moderate changes. These are backwards compatible.
 - `C` uprevs indicate small bug fixes, typos, or other small changes. 
@@ -87,12 +104,12 @@ The following are standards that we adopt across the project. They help make the
 1. Hop in the [Discord](https://discordapp.com/invite/TCwy6De) and chat about the changes you'd like to make. Be sure to include the issue number that your change will address. (No issue yet? Make one, and mention it when discussing in Discord.)
 2. Have one of the Collaborators lock the files you need to edit in your stead.
 3. Ensure that [your fork is up to date with the main repo](https://www.youtube.com/watch?v=deEYHVpE1c8&ab_channel=FaradayAcademy).
-4. Checkout the branch you'll be making edits to.
+4. Checkout the branch you'll be making edits to. If it's a CAD change, make them to `cad-staging`. If it's PCB changes, make them to the relevant branch for that PCB uprev. If you're making code changes, have a Contributor add a feature branch for you if it does not already exist.
 5. Make changes. Commit often.
 6. Push your changes to your fork on Github.
-7. File a Pull Request into the main repo's relevant feature branch.
-8. Once merged, notify the Collaborator that locked the files you needed that the lock can be removed.
-9. Close any issues that have been fixed by the merge.
+7. If a Contributor, push your changes to the relevant branch. If not file a Pull Request into the main repo's relevant feature branch.
+8. Once your work is in the main repo (through Contributor direct commit, or PR if not a Contributor), unlock the files (or have a Contributor do it for you).
+9. Close any issues that have been fixed by your changes.
 
 # Working With Issues
 All feature requests, bugs, and planned enhancements are logged as Issues in Github. There are multiple different tags that we use to keep track of them. There are four types of tags:
