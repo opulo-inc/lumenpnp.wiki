@@ -5,7 +5,7 @@ Aside from cloning the repository, there's a few things to install. We've chosen
 * [KiCAD](https://kicad.org/download/)
     * We use KiCAD for all of our PCB designs. Install the latest stable release, not the nightly build.
 * [FreeCAD](https://freecadweb.org/downloads.php)
-    * FreeCAD is our mechanical CAD package. It's scriptability and offline support make it ideal for managing with git and automating tasks. Make sure to install the latest stable release.
+    * FreeCAD is our mechanical CAD package. It's scriptability and offline support make it ideal for managing with git and automating tasks. Make sure to install the latest stable release. Install the A2plus and Fastener workbenches as well.
 * [Visual Studio Code](https://code.visualstudio.com/#alt-downloads)
     * VS Code is an excellent IDE that we use for firmware development. Make sure to install the latest stable release.
 * [PlatformIO VS Code Plugin](https://platformio.org/install/ide?install=vscode)
