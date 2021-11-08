@@ -101,24 +101,22 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-_**last updated 2021-09-08**_
+_**last updated 2021-11-07**_
 
 ## Motherboard
 The third revision of the motherboard has been released! This release was tagged v1.2.0. This board has seen two beta builds, meaning the circuit and layout has been tested and tuned. Check out the release notes to learn more about it!
 
-## Ring Light
-### Branch - `ring-light-pinout`
-The pinout on the ring light board did not match that of the motherboard, in pinout or in connector type. The ring light has been uprevved with improved fiducials, a better connector footprint, a decoupling cap, and updated cad to accept THT pins. This branch is staged to be merged into master.
+## CAD
+### Branch - `cad-staging`
+This branch is the equivalent of SolidWorks PDM. Designs are checked in and out frequently. Ideas are tested and shared, but they're also incomplete. You can read more about the purpose of this branch on the Contributing page of the wiki.
 
-## Feeders
-### Branch - `feeder-firmware`
-The main active bit of development on the feeders is the firmware, ensuring that it works well and communicates over RS-485 back to the motherboard properly.
+Right now, we're working on improving belt placement in the aluminum extrusion slot to prevent a cosine error when moving the X and Y gantries. Umbilical swivel parts are getting tuned as well. 
 
 ## OpenPnP
-Currently, stock OpenPnP can be used with the Index, but configuration is a bit tedious. There is currently a PR open with an actively developed config file that is being tuned. We are also working on adding our own feeder type into OpenPnP that will support our hardware specifically, and will take advantage of the features we've included. 
+OpenPnP configs are actively being tuned by a few members of the community who are actively using the Index for board population. The OpenPnP config file in the repo is a good start, plus branches and pull requests pop up as folks make improvements.
 
 ## Marlin
 The firmware running on the motherboard is a build of Marlin. A few changes were necessary to facilitate all of the motherboard's functionality. We are adding in:
 * RS-485 support (effectively UART out with a dedicated pin for RTS)
 * External ADC support (for reading an analog voltage from a dedicated ADC IC connected to the vacuum sensors)
-* Board Config (having a specific board type for the Index Mobo with all the correct pin mappings). Index config has been pulled into a bugfix branch of the official Marlin repo, and the the same goes for the Index configuration into the Marlin-Configurations repo. They will likely be introduced to mainline in the next Marlin release.
+* Board Config (having a specific board type for the Index Mobo with all the correct pin mappings). Index config has been pulled into mainline Marlin, along with the Marlin config repo! You can follow Marlin's instructions for compiling and flashing now that it's baked into upstream.
