@@ -112,6 +112,10 @@ This branch is the equivalent of SolidWorks PDM. Designs are checked in and out 
 
 CAD in this branch is coming close to a stable state. Lots of improvements have been made recently that improve on the rigidity of the frame and help with general quality of life issues on the machine. These are mainly based on feedback from using the machine in production. Changes are being cleaned up and prepped for a release to master in the coming weeks. 
 
+## Documentation
+### Branch - `doc`
+The docs around the project are being given a full overhaul. With help from Feldon's extensive and thorough document, we're improving instructions regarding how to assemble an Index, and how to get set up using OpenPnP. Stephen is taking photos and updating this actively, shooting to have it complete in a couple weeks.
+
 ## OpenPnP
 OpenPnP configs are actively being tuned by a few members of the community who are actively using the Index for board population. The OpenPnP config file in the repo is a good start, plus branches and pull requests pop up as folks make improvements.
 
