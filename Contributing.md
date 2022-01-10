@@ -50,6 +50,8 @@ Locking files with Git LFS solves the problem of impossible merge conflicts, but
 ### PCBs
 PCB progress is done in a branch dedicated to the next revision of the PCB (for example, a `mobo-rev04` branch). This branch is in the index-machines/index repository. If you're a contributor, lock the files you're working on, commit directly to the feature branch, then unlock them. If you're not, have a Contributor lock the files for you, make your edits, and file a PR from your fork to the relevant feature branch. When the board is validated and ready for release, the branch is merged into `master` and the feature branch is closed. Relevant code to the PCB change can also be included in this feature branch, but **not CAD changes**.
 
+With PCB revision numbers, the first number dictates the board version, and the numbers after the decimal dictate component changes. For example, the REV 3 motherboard is the REV 3 PCB along with the components it was released with. The REV 3.1 motherboard **is the same REV 3 PCB**, but with different components. This goes for every PCB in the BOM.
+
 ### Code
 Code is much, much easier to handle in git. Features or bugfixes get their own branch in the index-machines/index repo, and, just like with CAD and ECAD, Contributors can commit directly to the branch, folks that aren't can file a PR to that branch. **No CAD or ECAD changes should be in these branches.**
 
