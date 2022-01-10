@@ -101,7 +101,7 @@ The automation upgrade includes a conveyor belt and PCB panel hopper for automat
 Creating, modifying, or supporting a reflow solution that can be added to the output of the conveyor belt. This could mean recommending an off-the-shelf oven that can be integrated with the Index, modifying an existing open source project to integrate with the Index, or building a reflow oven from scratch.
 
 # Where do things stand?
-_**last updated 2021-11-07**_
+_**last updated 2022-01-10**_
 
 ## Motherboard
 The third revision of the motherboard has been released! This release was tagged v1.2.0. This board has seen two beta builds, meaning the circuit and layout has been tested and tuned. Check out the release notes to learn more about it!
@@ -110,7 +110,7 @@ The third revision of the motherboard has been released! This release was tagged
 ### Branch - `cad-staging`
 This branch is the equivalent of SolidWorks PDM. Designs are checked in and out frequently. Ideas are tested and shared, but they're also incomplete. You can read more about the purpose of this branch on the Contributing page of the wiki.
 
-Right now, we're working on improving belt placement in the aluminum extrusion slot to prevent a cosine error when moving the X and Y gantries. Umbilical swivel parts are getting tuned as well. 
+CAD in this branch is coming close to a stable state. Lots of improvements have been made recently that improve on the rigidity of the frame and help with general quality of life issues on the machine. These are mainly based on feedback from using the machine in production. Changes are being cleaned up and prepped for a release to master in the coming weeks. 
 
 ## OpenPnP
 OpenPnP configs are actively being tuned by a few members of the community who are actively using the Index for board population. The OpenPnP config file in the repo is a good start, plus branches and pull requests pop up as folks make improvements.
