@@ -127,3 +127,22 @@ These indicate what skillset is required to complete the task. All relevant from
 
 **Misc:**
 These indicate an extra bit of info that can be helpful to filter by. `marlin` and `openpnp` are included because sorting by these tags can help bundle changes into the same PR for less interference with an existing project. `help wanted` and `good first issue` are helpful for folks looking to help contribute. `requires validation` and `discuss` indicate a bit of prototype, testing, or conversation needs to be done before work on the issue can begin. `wontfix` is for issues we've decided not to pursue. `duplicate` is for issues that already have an issue, and should be closed shortly after tagging as such.
+
+# Documentation
+For our docs site (docs.opulo.io), we use Hugo. To participate in docs development, follow the steps below:
+
+1. Install an extend version of [Hugo](https://gohugo.io/). The first step of the [quickstart guide](https://gohugo.io/getting-started/quick-start/) is a good source.
+1. Perform a recursive update of the repository.
+
+   ```bash
+   git submodule update --init --recursive
+   ```
+
+1. Navigate to the `doc` directory of the repository.
+1. Start the Hugo server.
+
+   ```bash
+   hugo server --source .
+   ```
+1. Open the address [http://localhost:1313/index](http://localhost:1313/index) in your web browser to preview your documentation. You can now make changes to the source files, those changes will be live-reloaded in your browser.
+1. Press CTRL+C to exit
