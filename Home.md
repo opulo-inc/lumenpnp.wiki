@@ -2,7 +2,7 @@ Welcome to the Index wiki!
 
 The Index Pick and Place is an open source pick and place machine.
 
-This project is under development. It is **not currently in a stable state**. Development is active and ongoing, but this is not yet a finished design. If you'd like to build one to help find bugs and design issues, please do!
+We have hit our v2.0.0 release, so we can now officially recommend folks build one for themselves! Machines are being used in active production daily. If you decide to build one, please help find bugs and design issues by submitting GitHub issues.
 
 In general, whatever is in the main branch represents the most stable and tested version of things. Feature branches are in progress, and in general, **you shouldn't build from feature branch designs unless you're working on development!** They could be completely non-functional or partway through edits. 
 
@@ -47,7 +47,7 @@ Core functionality of all basic PnP actions working as tests, using final archit
 - Motherboard that supports these functions 
 
 ### Milestone 2 - Minimum Viable Product (MVP)
-#### Status: 🧑‍💻 IN PROGRESS
+#### Status: ✅ COMPLETE
 Fully working and tested machine with all core functionality. **We recommended that folks wait until this milestone is complete before building for practical usage, as opposed to R&D purposes.** This milestone includes:
 - Index PnP
     - XYZ and rotation motion precise enough for 0603 placement
