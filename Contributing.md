@@ -55,6 +55,9 @@ With PCB revision numbers, the first number dictates the board version, and the 
 ### Code
 Code is much, much easier to handle in git. Features or bugfixes get their own branch in the index-machines/index repo, and, just like with CAD and ECAD, Contributors can commit directly to the branch, folks that aren't can file a PR to that branch. **No CAD or ECAD changes should be in these branches.**
 
+### Docs
+Docs are also easy to handle in git! We use Hugo for our docs, which is all based on simple Markdown files. PRs can be made from your fork into the `doc` branch on the main repo.
+
 ## Making a Change
 Now that you've cloned your fork to your machine and have some files locked, it's time to get going! Make sure that your fork is up to date with the main repo (you can see how to do that [here](https://www.youtube.com/watch?v=deEYHVpE1c8&ab_channel=FaradayAcademy)). Checkout the relevant feature branch in your fork and go for it! Commit frequently with descriptive commit messages. Once you're finished, push up to your fork and file a Pull Request. Be sure to tag any relevant Issues that your PR is relevant to or solves.
 
