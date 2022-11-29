@@ -1,18 +1,11 @@
-### Should I build an Index?
-It depends! If you are looking for a functional PnP that you can use for assembling your PCBAs, then probably not. If you're looking to help find bugs and be part of the development process, then heck yeah! There is still a lot of work to do to get designs optimal, information organized, and limitations determined. 
-
-### Ok, I'll only build parts that are finished. What part is most complete?
-All parts are likely to change. It's likely that any PCB you order or part you print will be out of date in a few months. It's also not guaranteed that any part of the project is completely functional. 
-
-### So, when is it "done"?
-If "done" means "no new updates," then hopefully never! Adding features and improving metrics can always be worked on. If "done" means "building this results in a working machine," then you should keep your eyes peeled for a 2.0 release. The 1.0 was to put everything online and have folks help out with the development process, but 2.0 will be a state where you could build it yourself and use it to make boards at home. If you're looking for a tool and not a project, I'd hang tight until that glorious 2.0 shines forth. For more information on completion, check out the project's [milestones](https://github.com/index-machines/index/wiki#milestones).
+### Should I build or buy a LumenPnP?
+It depends! If you are looking to have a blast putting together a desktop fabrication machine, then go for the build! It's a lot of work to but one together from scratch, but pretty fun. It can take many, many hours to get it assembled. If you're just looking to have a tool that'll help you build your boards, buying a machine might be a better fit, as it's up and running in under an hour.
 
 ### Can you update the repo?
-This repository is updated continuously. All work is pushed on a daily basis to the relevant feature branch. If you don't see updates in the repo, it's likely you're looking in master and the changes are in another branch.
+This repository is updated continuously. All work is pushed on a daily basis to the relevant feature branch. If you don't see updates in the repo, it's likely you're looking in main and the changes are in another branch.
 
 ### Where can I buy the parts to build one?
-Every time we make an update to the mechanical CAD, we reexport a new BOM (Bill of Materials). This lives in the repo, found [here](https://github.com/index-machines/index/blob/master/pnp/INDEX%20BOM%20-%20MECH.csv). If you want the BOM from a different branch, just select a different branch and look for the same file.
-For circuit boards, we're currently tracking components in the KiCad file itself, and upon every push to GitHub we have a CI that creates an `export` folder with a ton of useful files, like a CSV BOM, BOMs meant for certain board houses, gerber files, and an IBOM population guide HTML page. This folder can be found in the directory with the PCBs design files.
+For every release, we automatically generate a BOM webpage, gerber exports, and STL models of the machine. Check out the assets attached to a release on the [releases page](https://github.com/opulo-inc/lumenpnp/releases) to find them!
 
 ### Why are you using Marlin? Isn't Smoothieware the official firmware supported by OpenPnP?
 Yes, Smoothieware is the officially supported firmware by OpenPnP, but 1) that comment was written ages ago, much earlier in Marlin's development, and 2) getting it to talk to Marlin isn't very difficult. Marlin is also designed to be super flexible across multiple different hardware platforms, making it a great choice for people that want to design their own board, or modify the Index motherboard in some way.
@@ -32,11 +25,9 @@ Cons:
 * This method requires programming. This is acceptable only because 1) it's a one time process that only needs to happen at setup, and 2) it can be done by the feeder, so anyone can do the programming pretty easily.
 
 ### Why aren't you using that microcontroller for the feeder/mobo? It's sold out!
-Building a board at all during a global silicon shortage is tough work! Designing a PnP that others will build has additional challenges as well. We chose two very popular chips, the STM32F407VET6 and the STM32F103C8T6 to be the main processor for the motherboard and feeders, respectively. As chips start to come back in stock, we suspect those chips will be available faster than other chips.
+Building a board at all during a global silicon shortage is tough work! Designing a PnP that others will build has additional challenges as well. We chose two very popular chips, the STM32F407VET6 and the STM32F031K6T6 to be the main processor for the motherboard and feeders, respectively. As chips start to come back in stock, we suspect those chips will be available faster than other chips.
 
 We probably could also run on other chips (like attiny's) for things like the feeder, but we want to validate the full functionality of it all before designing many different variants and writing firmware to handle each of those variants. The reality is, those chips may also become scarce making a lot of our work be in vain.
-
-The project has secured a number of chips for the main motherboard and the project can be used without index feeders, as those chips are the ones we're most worried about. Time will tell what the best options for everything will be, and none of us can predict the future. We're just as frustrated by the shortage as you are. :)
 
 # Things We've Tried
 The following is a list of design decisions we've chosen not to make. Please do not suggest we implement these as they've already been considered and deemed not worth doing (unless of course you have reasoning that makes our reasoning irrelevant!).
@@ -48,7 +39,7 @@ The following is a list of design decisions we've chosen not to make. Please do 
 * Using DIP switches for setting the feeder ID - The main reason the DIP switch is out is because it would have to be placed on the feeder itself, instead of the feeder floor. The reason for this is that there aren't enough data lines with a spring finger connector to transfer the 5 bits of data necessary from the floor to the feeder. If we put them on the feeder, we're adding the extra step of reconfiguring the switches in the process of swapping out feeders, plus introduce an extra opportunity for operator error in case someone forgets to switch them. 
 
 ## Frame
-* Why not use ODrives? - cost, mainly. This machine's main goal is to place parts, and be accessible. This means using commonly available and inexpensive hardware. Standard NEMA stepper motors are very inexpensive, along with the cost of the drivers. If folks require the speed that an ODrive gantry system would provide, it's likely they'd be looking at an off-the-shelf solution like a Neoden as opposed to building an Index.
+* Why not use ODrives? - cost, mainly. This machine's main goal is to place parts, and be accessible. This means using commonly available and inexpensive hardware. Standard NEMA stepper motors are very inexpensive, along with the cost of the drivers. If folks require the speed that an ODrive gantry system would provide, it's likely they'd be looking at an off-the-shelf solution like a Neoden as opposed to building a LumenPnP.
 * Why not use linear rails? - initially the reason to not go with linear rails is cost, but there do exist some less expensive rail options that would likely work alright. We have not yet found a reason to not use v-slot rollers, and they're less expensive than rails, so we're using them unless something proves they are necessary.
 
 ## Motherboard
