@@ -17,7 +17,7 @@ Aside from cloning the repository, there's a few things to install. We've chosen
 
 Once you have the relevant software installed, make a fork of the main LumenPnP repo. Then, clone the fork to your computer.
 
-```git clone git@github.com:YOUR_USERNAME/lumenpnp.git```
+```git clone --recursive git@github.com:YOUR_USERNAME/lumenpnp.git```
 
 # Making a Contribution
 The LumenPnP Github repo operates under a feature-branch methodology. This means that work for an enhancement or bug fix happens in a separate branch made specifically for that change (or series of changes). Individual contributors make changes in their forks, and merge them into the main repo's feature branch. Once the feature branch is done, it's then merged into master once it's complete. After the merge, the resultant commit is tagged with a new release number. A description of this git methodology can be found [here](https://blog.scottlowe.org/2015/01/27/using-fork-branch-git-workflow/).
