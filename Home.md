@@ -18,7 +18,7 @@ The goal of the LumenPnP (and other machines in the works) is to help folks brid
 The following is a list of product requirements for the LumenPnP. These must be true for the project to be considered achieving the initial goal.
 
 * Automated - no human interaction necessary from attaching the paste-applied board to the machine to having a board ready for reflow
-* Capable of picking and placing components down to 0603 passives
+* Capable of picking and placing components down to 0402 passives
 * Integrated up and down vision for fiducial scanning and on-nozzle component alignment
 * Automatic nozzle tip changer to support a wide range of component sizes
 * Frame and motherboard design capable of future upgrades
