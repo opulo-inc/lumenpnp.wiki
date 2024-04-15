@@ -1,5 +1,7 @@
 This page is a regularly updated account of the current tasks being worked on in the LumenPnP project.
 
+If you'd like to contribute, please check out our [Contributing](https://github.com/opulo-inc/lumenpnp/wiki/Contributing) page, outstanding [Github Issues](https://github.com/opulo-inc/lumenpnp/issues), and hop into the community [Discord Server](https://discordapp.com/invite/TCwy6De).
+
 ## LumenPnP
 
 Lots of development is happening for the next major release of the LumenPnP (likely a v4.0.0 release). The main priority for this version is Design for Manufacturability (DFM) and EMI/EMC. 
