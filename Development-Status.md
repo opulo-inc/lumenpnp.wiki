@@ -39,4 +39,4 @@ A new version of the spool arm is in development that more securely holds the sp
 
 A patch to the packetization method for Photon is being tested. This patch, once merged, will vastly reduce the likelihood of a feeder dropping connection. This patch has just been successfully compiled for Marlin and Photon, and will be rolled out for full testing on the Opulo line.
 
-There is also a bit of work going into improving feeds for very thick tape, as sometimes the new control methodology introduced in v1.0.3 of Photon causes a timeout for these tapes.
+There is also a bit of work going into improving feeds for very thick tape, as sometimes the new control methodology introduced in v1.0.3 of Photon causes a timeout for these tapes. This new method adjusts the starting power for a feed operation based on the number of attempts.
