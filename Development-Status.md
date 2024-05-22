@@ -10,9 +10,9 @@ All development for this next version is happening in the `rev05-mobo` branch.
 
 ### Motherboard
 
-The LumenPnP motherboard is getting an update. REV05 of the board is in progress, and we're currently spinning up the second beta of the design, getting Marlin compiled, and starting to tweak settings for the myriad of changes this new version introduces (XY limit switches, dual Y motors, integrated stepper drivers). As of 240422, Marlin has been successfully compiled for the machine, but still needs lots of edits to be functional for this version of the controller.
+The LumenPnP motherboard is getting an update. REV05 of the board is in progress, and we're currently spinning up the second beta of the design, getting Marlin compiled, and starting to tweak settings for the myriad of changes this new version introduces (XY limit switches, dual Y motors, integrated stepper drivers). As of 240522, Marlin has been successfully compiled for the machine and is in a pretty stable state.
 
-All testing for this version of the motherboard is gated behind the arrival of cables to the Opulo office.
+We've gotten cables into the Opulo office, and have fully tested the motherboard and movement using the REV05 mobo, with really good results! However, certification testing is gated behind getting cables with the proper sheathing and some tuned lengths in the door.
 
 ### Frame
 
@@ -22,6 +22,8 @@ The frame is getting a couple new features:
 - separate X and Y drag chains
 - better cable management at the head
 - almost completely empty underside of the staging plate
+
+These features are in the `rev05-mobo` branch.
 
 ## Feeders
 
@@ -37,6 +39,6 @@ A new version of the spool arm is in development that more securely holds the sp
 
 ### Firmware
 
-A patch to the packetization method for Photon is being tested. This patch, once merged, will vastly reduce the likelihood of a feeder dropping connection. This patch has just been successfully compiled for Marlin and Photon, and will be rolled out for full testing on the Opulo line.
+A patch to the packetization method for Photon is being tested. This patch, once merged, will vastly reduce the likelihood of a feeder dropping connection. This patch has just been successfully compiled for Marlin and Photon, and after being rolled out on the Opulo production line and significant testing, is a robust improvement. @sphawes and @jnesselr actively working on merging this into Marlin.
 
 There is also a bit of work going into improving feeds for very thick tape, as sometimes the new control methodology introduced in v1.0.3 of Photon causes a timeout for these tapes. This new method adjusts the starting power for a feed operation based on the number of attempts.
