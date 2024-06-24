@@ -14,6 +14,8 @@ The LumenPnP motherboard is getting an update. REV05 of the board is in progress
 
 We've gotten cables into the Opulo office, and have fully tested the motherboard and movement using the REV05 mobo, with really good results! However, certification testing is gated behind getting cables with the proper sheathing and some tuned lengths in the door.
 
+These cables have arrived, and it's clear that silicone cables are the optimal approach for both flexibility and ease of routing. 
+
 ### Frame
 
 The frame is getting a couple new features:
@@ -24,6 +26,8 @@ The frame is getting a couple new features:
 - almost completely empty underside of the staging plate
 
 These features are in the `rev05-mobo` branch.
+
+Currently, the main source of development is the X cable chain support, which is made of a very large PCB. This board has been designed and ordered, and upon receipt we'll test its effectiveness. 
 
 ## Feeders
 
